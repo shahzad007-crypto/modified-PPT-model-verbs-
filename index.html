@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE-3: Modal Verbs Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0a192f;
+            --amber: #ffbf00;
+            --gold: #d4af37;
+            --slate: #112240;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--navy);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* STRICT TYPOGRAPHY RULE: 28px BOLD */
+        .target-text, .instructional-text, p, li, button, .quiz-option, .blank-space {
+            font-size: 28px !important;
+            font-weight: 800 !important;
+            line-height: 1.3;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px;
+            height: calc(100vh - 100px);
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .btn-amber {
+            background-color: var(--amber);
+            color: var(--navy);
+            padding: 12px 32px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            box-shadow: 0 4px 0px #b88a00;
+            z-index: 50;
+        }
+
+        .btn-amber:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        .nav-bar {
+            height: 80px;
+            background: var(--slate);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            border-top: 4px solid var(--gold);
+            position: relative;
+            z-index: 100;
+        }
+
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: #1d2d44;
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: var(--amber);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .visual-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .hidden-reveal {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .revealed {
+            opacity: 1;
+            max-height: 400px;
+            margin-top: 15px;
+        }
+
+        .quiz-option {
+            width: 100%;
+            text-align: left;
+            padding: 12px 20px;
+            margin: 6px 0;
+            background: #172a45;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .quiz-option:hover { border-color: var(--amber); }
+        .correct { background: #059669 !important; border-color: #34d399 !important; }
+        .incorrect { background: #dc2626 !important; border-color: #f87171 !important; }
+
+        .info-box {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 8px solid var(--gold);
+            padding: 15px 20px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        h2 { font-size: 42px !important; color: var(--amber); margin-bottom: 25px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container"><div id="progress-bar"></div></div>
+
+    <div id="slides-container" class="flex-grow">
+        <div class="slide active" id="slide-1">
+            <h1 style="font-size: 70px; color: var(--amber); text-align: center;" class="font-black mb-4">MODAL VERBS</h1>
+            <p class="text-center mb-10">Interactive Classroom Presentation</p>
+            
+            <div class="info-box text-center border-none" style="background: rgba(212, 175, 55, 0.05);">
+                <p style="font-size: 24px !important; color: var(--gold);">Created by:</p>
+                <p style="font-size: 32px !important;">Muhammad Shahzad_UTAS _Ibra _Ge_3_ 2025-2026</p>
+            </div>
+            
+            <button class="btn-amber mt-12" onclick="nextSlide()">START LESSON</button>
+        </div>
+
+        <div class="slide" id="slide-2">
+            <h2>The Certainty Scale</h2>
+            <div class="visual-container">
+                <svg viewBox="0 0 800 200" class="w-full h-auto">
+                    <line x1="50" y1="120" x2="750" y2="120" stroke="#d4af37" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="50" cy="120" r="10" fill="#ffbf00"/>
+                    <circle cx="750" cy="120" r="10" fill="#ffbf00"/>
+                    <g fill="#fff" font-size="16" font-weight="bold" text-anchor="middle">
+                        <text x="50" y="160">0% (Impossible)</text>
+                        <text x="250" y="80" fill="#3b82f6">MIGHT / MAY</text>
+                        <text x="500" y="80" fill="#22c55e">OUGHT TO</text>
+                        <text x="730" y="80" fill="#ef4444">MUST / HAVE TO</text>
+                        <text x="750" y="160">100% (Certain)</text>
+                    </g>
+                </svg>
+            </div>
+            <p class="text-center opacity-70">Visualizing Modal Strength</p>
+        </div>
+
+        <div class="slide" id="slide-3">
+            <h2>1. Might & May</h2>
+            <div class="info-box"><p>Logic: Low possibility or "not sure."</p></div>
+            <div class="hidden-reveal" id="reveal-3">
+                <p>Example 1: <span class="text-amber">"It might rain in Muscat today."</span></p>
+                <p>Example 2: <span class="text-amber">"We may travel to Salalah next week."</span></p>
+            </div>
+            <button class="btn-amber mt-8" onclick="revealElement('reveal-3')">REVEAL EXAMPLES</button>
+        </div>
+
+        <div class="slide" id="slide-4">
+            <h2>2. Would</h2>
+            <div class="info-box"><p>Logic: Imaginary situations or polite offers.</p></div>
+            <div class="hidden-reveal" id="reveal-4">
+                <p>Example 1: <span class="text-amber">"Would you like some Omani coffee?"</span></p>
+                <p>Example 2: <span class="text-amber">"If I were rich, I would buy a big boat."</span></p>
+            </div>
+            <button class="btn-amber mt-8" onclick="revealElement('reveal-4')">REVEAL EXAMPLES</button>
+        </div>
+
+        <div class="slide" id="slide-5">
+            <h2>3. Have to</h2>
+            <div class="info-box"><p>Logic: External rules, laws, or facts.</p></div>
+            <div class="hidden-reveal" id="reveal-5">
+                <p>Example 1: <span class="text-amber">"Students have to wear a uniform."</span></p>
+                <p>Example 2: <span class="text-amber">"Drivers have to stop at red lights."</span></p>
+            </div>
+            <button class="btn-amber mt-8" onclick="revealElement('reveal-5')">REVEAL EXAMPLES</button>
+        </div>
+
+        <div class="slide" id="slide-6">
+            <h2>4. Must</h2>
+            <div class="info-box"><p>Logic: Strong personal obligation or logic.</p></div>
+            <div class="hidden-reveal" id="reveal-6">
+                <p>Example 1: <span class="text-amber">"You must be quiet in the library."</span></p>
+                <p>Example 2: <span class="text-amber">"I must study hard for my final exam."</span></p>
+            </div>
+            <button class="btn-amber mt-8" onclick="revealElement('reveal-6')">REVEAL EXAMPLES</button>
+        </div>
+
+        <div class="slide" id="slide-7">
+            <h2>5. Ought to</h2>
+            <div class="info-box"><p>Logic: Giving advice (similar to 'should').</p></div>
+            <div class="hidden-reveal" id="reveal-7">
+                <p>Example 1: <span class="text-amber">"You ought to study for the final."</span></p>
+                <p>Example 2: <span class="text-amber">"We ought to respect our teachers."</span></p>
+            </div>
+            <button class="btn-amber mt-8" onclick="revealElement('reveal-7')">REVEAL EXAMPLES</button>
+        </div>
+
+        <div class="slide" id="slide-8">
+            <h2>6. Need to</h2>
+            <div class="info-box"><p>Logic: Necessity to reach a specific goal.</p></div>
+            <div class="hidden-reveal" id="reveal-8">
+                <p>Example 1: <span class="text-amber">"I need to pass GE-3 to graduate."</span></p>
+                <p>Example 2: <span class="text-amber">"You need to register before Sunday."</span></p>
+            </div>
+            <button class="btn-amber mt-8" onclick="revealElement('reveal-8')">REVEAL EXAMPLES</button>
+        </div>
+
+        <div class="slide" id="slide-9">
+            <h2>Quiz: Q1</h2>
+            <p class="mb-4">It's cloudy. It ______ rain later.</p>
+            <div class="quiz-option" onclick="handleQuiz(this, true)">A) might</div>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">B) must</div>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">C) have to</div>
+        </div>
+
+        <div class="slide" id="slide-10">
+            <h2>Quiz: Q2</h2>
+            <p class="mb-4">In Oman, drivers ______ drive on the right.</p>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">A) ought to</div>
+            <div class="quiz-option" onclick="handleQuiz(this, true)">B) must</div>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">C) would</div>
+        </div>
+
+        <div class="slide" id="slide-11">
+            <h2>Quiz: Q3</h2>
+            <p class="mb-4">______ you like some help with that?</p>
+            <div class="quiz-option" onclick="handleQuiz(this, true)">A) Would</div>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">B) Need to</div>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">C) Must</div>
+        </div>
+
+        <div class="slide" id="slide-12">
+            <h2>Quiz: Q4</h2>
+            <p class="mb-4">You look tired. You ______ get some rest.</p>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">A) have to</div>
+            <div class="quiz-option" onclick="handleQuiz(this, true)">B) ought to</div>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">C) might</div>
+        </div>
+
+        <div class="slide" id="slide-13">
+            <h2>Quiz: Q5</h2>
+            <p class="mb-4">I ______ get an 'A' to please my parents.</p>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">A) might</div>
+            <div class="quiz-option" onclick="handleQuiz(this, false)">B) would</div>
+            <div class="quiz-option" onclick="handleQuiz(this, true)">C) need to</div>
+        </div>
+
+        <div class="slide" id="slide-14">
+            <h2>Critical Thinking</h2>
+            <p class="text-center">What is the difference between <br><span class="text-amber">"I have to study"</span> and <span class="text-amber">"I want to study"</span>?</p>
+        </div>
+
+        <div class="slide" id="slide-15">
+            <h1 style="font-size: 50px;" class="text-amber mb-6 text-center">LESSON COMPLETE!</h1>
+            <p class="text-center">You have mastered Modal Verbs.</p>
+            <button class="btn-amber mt-12" onclick="goToSlide(1)">RESTART LESSON</button>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <button class="btn-amber" onclick="prevSlide()">PREV</button>
+        <div id="slide-num" class="instructional-text">1 / 15</div>
+        <button class="btn-amber" onclick="nextSlide()">NEXT</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 1;
+        const totalSlides = 15;
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(`slide-${index}`);
+            if (target) {
+                target.classList.add('active');
+                currentSlideIndex = index;
+                updateUI();
+            }
+        }
+
+        function updateUI() {
+            const percent = ((currentSlideIndex - 1) / (totalSlides - 1)) * 100;
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('slide-num').innerText = `${currentSlideIndex} / ${totalSlides}`;
+        }
+
+        function nextSlide() { if (currentSlideIndex < totalSlides) showSlide(currentSlideIndex + 1); }
+        function prevSlide() { if (currentSlideIndex > 1) showSlide(currentSlideIndex - 1); }
+        function goToSlide(n) { showSlide(n); }
+        function revealElement(id) { document.getElementById(id).classList.add('revealed'); }
+
+        function handleQuiz(element, isCorrect) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            if (isCorrect) {
+                element.classList.add('correct');
+                setTimeout(nextSlide, 1000);
+            } else {
+                element.classList.add('incorrect');
+                setTimeout(nextSlide, 1500);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => showSlide(1));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
